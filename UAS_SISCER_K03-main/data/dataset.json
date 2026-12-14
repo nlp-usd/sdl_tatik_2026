@@ -1,0 +1,51 @@
+
+[
+  {
+    "case_id": "L1",
+    "authorized": 1,
+    "primary_display_ok": 1,
+    "backup_display_ok": 1,
+    "network_ok": 1,
+    "kit_available": 1
+  },
+  {
+    "case_id": "L2",
+    "authorized": 1,
+    "primary_display_ok": 0,
+    "backup_display_ok": 1,
+    "network_ok": 1,
+    "kit_available": 1
+  },
+  {
+    "case_id": "L3",
+    "authorized": 1,
+    "primary_display_ok": 0,
+    "backup_display_ok": 0,
+    "network_ok": 1,
+    "kit_available": 1
+  },
+  {
+    "case_id": "L4",
+    "authorized": 0,
+    "primary_display_ok": 1,
+    "backup_display_ok": 1,
+    "network_ok": 1,
+    "kit_available": 1
+  },
+  {
+    "case_id": "L5",
+    "authorized": 1,
+    "primary_display_ok": 1,
+    "backup_display_ok": 1,
+    "network_ok": 0,
+    "kit_available": 1
+  },
+  {
+    "case_id": "L6",
+    "authorized": 1,
+    "primary_display_ok": 1,
+    "backup_display_ok": 1,
+    "network_ok": 1,
+    "kit_available": 0
+  }
+]

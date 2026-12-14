@@ -1,0 +1,56 @@
+# REVISION LOG – LAB-KIT
+
+## 1. Informasi Proyek
+- Nama Proyek: LAB-KIT (Sistem Perencanaan Persiapan Praktikum)
+- Kelompok: K03
+- Bahasa Pemrograman: Python
+- Metode: STRIPS dan Uniform Cost Search (UCS)
+
+## 2. Riwayat Pengembangan
+
+### Revisi 1 – Pengembangan Validasi Input
+- File: labkit/validation.py
+- Perubahan: Mengembangkan pemeriksaan kelengkapan dan validitas input.
+- Tujuan: Memastikan setiap input wajib tersedia dan memiliki nilai integer 0 atau 1.
+- Hasil Pengujian: Input tidak lengkap dan input tidak valid dapat ditolak oleh sistem.
+
+### Revisi 2 – Pengembangan Penjelasan Kegagalan
+- File: labkit/explanation.py
+- Perubahan: Mengembangkan fungsi penjelasan agar dapat menampilkan beberapa penyebab kegagalan perencanaan secara bersamaan.
+- Tujuan: Membantu pengguna memahami alasan sistem menghasilkan status NOT READY.
+- Hasil Pengujian: Skenario konflik beberapa kendala dapat menampilkan empat penyebab kegagalan.
+
+### Revisi 3 – Pengembangan Penjelasan Rencana
+- File: labkit/explanation.py
+- Perubahan: Menampilkan alasan tindakan, state yang ditambahkan, state yang dihapus, dan biaya setiap aksi.
+- Tujuan: Membuat proses perencanaan lebih mudah dipahami dan ditelusuri.
+- Hasil Pengujian: Sistem dapat memberikan penjelasan terhadap urutan aksi yang dihasilkan.
+
+## 3. Hasil Pengujian Ulang
+
+| ID | Pengujian | Hasil |
+|---|---|---|
+| T1 | Semua fasilitas tersedia | PASS |
+| T2 | Layar utama rusak, layar cadangan tersedia | PASS |
+| T3 | Kedua layar tidak tersedia | PASS |
+| T4 | Tidak ada otorisasi | PASS |
+| T5 | Jaringan tidak tersedia | PASS |
+| T6 | Kit praktikum tidak tersedia | PASS |
+| T7 | Input tidak lengkap | PASS |
+| T8 | Input tidak valid | PASS |
+| T9 | Replanning menggunakan layar cadangan | PASS |
+| T10 | Replanning kedua layar tidak tersedia | PASS |
+| T11 | Konflik beberapa kendala | PASS |
+| T12 | Input manual | PASS |
+
+Catatan: PASS menunjukkan hasil aktual sesuai dengan hasil yang diharapkan pada pengujian yang dilakukan.
+
+## 4. Keterbatasan yang Ditemukan
+1. Input kondisi fasilitas masih menggunakan dataset atau masukan pengguna.
+2. Mekanisme replanning masih terbatas pada skenario gangguan yang disimulasikan.
+3. Sistem belum terhubung dengan perangkat atau sensor laboratorium secara langsung.
+
+## 5. Rencana Pengembangan Selanjutnya
+1. Mengembangkan simulasi perubahan kondisi fasilitas secara bertahap.
+2. Menambahkan pemeriksaan feedback setelah aksi dilakukan.
+3. Mengembangkan integrasi sensor apabila sistem diterapkan pada laboratorium nyata.
