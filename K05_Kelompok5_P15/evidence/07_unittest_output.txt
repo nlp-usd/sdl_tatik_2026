@@ -1,0 +1,85 @@
+
+[stderr]
+test_01_normal (test_engine.TestDeviceHelp.test_01_normal)
+T1: sensor=1, suhu=40, power=1, link=1, ping=1, auth=1 ... ok
+test_02_normal (test_engine.TestDeviceHelp.test_02_normal)
+T2: sensor=1, suhu=40, power=0, link=1, ping=1, auth=1 ... ok
+test_03_normal (test_engine.TestDeviceHelp.test_03_normal)
+T3: sensor=1, suhu=40, power=1, link=0, ping=1, auth=1 ... ok
+test_04_normal (test_engine.TestDeviceHelp.test_04_normal)
+T4: sensor=1, suhu=40, power=1, link=1, ping=0, auth=1 ... ok
+test_05_normal (test_engine.TestDeviceHelp.test_05_normal)
+T5: sensor=1, suhu=40, power=1, link=1, ping=1, auth=0 ... ok
+test_06_boundary (test_engine.TestDeviceHelp.test_06_boundary)
+T6: sensor=1, suhu=80, power=1, link=1, ping=1, auth=1 ... ok
+test_07_boundary (test_engine.TestDeviceHelp.test_07_boundary)
+T7: sensor=1, suhu=79.9, power=1, link=1, ping=1, auth=1 ... ok
+test_08_invalid (test_engine.TestDeviceHelp.test_08_invalid)
+T8: sensor=0, suhu=40, power=1, link=1, ping=1, auth=1 ... ok
+test_09_invalid (test_engine.TestDeviceHelp.test_09_invalid)
+T9: sensor=2, suhu=40, power=1, link=1, ping=1, auth=1 ... ok
+test_10_invalid (test_engine.TestDeviceHelp.test_10_invalid)
+T10: sensor=1, suhu=-10, power=1, link=1, ping=1, auth=1 ... ok
+test_11_missing_unknown (test_engine.TestDeviceHelp.test_11_missing_unknown)
+T11: sensor=None, suhu=40, power=1, link=1, ping=1, auth=1 ... ok
+test_12_missing_unknown (test_engine.TestDeviceHelp.test_12_missing_unknown)
+T12: sensor=1, suhu=None, power=1, link=1, ping=1, auth=1 ... ok
+test_13_konflik_prioritas (test_engine.TestDeviceHelp.test_13_konflik_prioritas)
+T13: sensor=1, suhu=85, power=0, link=0, ping=0, auth=0 ... ok
+test_14_gangguan (test_engine.TestDeviceHelp.test_14_gangguan)
+T14: D3 + feedback link_led tetap 0 (MAX_ATTEMPT=1) ... ok
+test_15_normal (test_engine.TestDeviceHelp.test_15_normal)
+T15: dataset awal D1-D6 dari CSV (BOM+CRLF) ... ok
+test_16_konflik_prioritas (test_engine.TestDeviceHelp.test_16_konflik_prioritas)
+T16: sensor=1, suhu=85, power=None, link=1, ping=1, auth=1 ... ok
+test_17_konflik_prioritas (test_engine.TestDeviceHelp.test_17_konflik_prioritas)
+T17: sensor=0, suhu=None, power=1, link=1, ping=1, auth=1 ... ok
+test_18_konflik_prioritas (test_engine.TestDeviceHelp.test_18_konflik_prioritas)
+T18: sensor=0, suhu=40, power=1, link=1, ping=None, auth=1 ... ok
+test_19_missing_unknown (test_engine.TestDeviceHelp.test_19_missing_unknown)
+T19: sensor=1, suhu=40, power=1, link=1, ping=None, auth=1 ... ok
+test_20_invalid (test_engine.TestDeviceHelp.test_20_invalid)
+T20: sensor=1, suhu=40, power=2, link=1, ping=1, auth=1 ... ok
+test_21_invalid (test_engine.TestDeviceHelp.test_21_invalid)
+T21: sensor=True, suhu=40, power=1, link=1, ping=1, auth=1 ... ok
+test_22_invalid (test_engine.TestDeviceHelp.test_22_invalid)
+T22: sensor='1', suhu=40, power=1, link=1, ping=1, auth=1 ... ok
+test_23_invalid (test_engine.TestDeviceHelp.test_23_invalid)
+T23: sensor=1, suhu=nan, power=1, link=1, ping=1, auth=1 ... ok
+test_24_invalid (test_engine.TestDeviceHelp.test_24_invalid)
+T24: sensor=1, suhu='panas', power=1, link=1, ping=1, auth=1 ... ok
+test_25_konflik_prioritas (test_engine.TestDeviceHelp.test_25_konflik_prioritas)
+T25: sensor=1, suhu=40, power=0, link=1, ping=0, auth=0 ... ok
+test_26_boundary (test_engine.TestDeviceHelp.test_26_boundary)
+T26: sensor=1, suhu=0, power=1, link=1, ping=1, auth=1 ... ok
+test_27_limitasi (test_engine.TestDeviceHelp.test_27_limitasi)
+T27: sensor=None, suhu=95, power=1, link=1, ping=1, auth=1 ... ok
+test_28_normal (test_engine.TestDeviceHelp.test_28_normal)
+T28: input yang sama dijalankan 100x ... ok
+test_29_konflik_prioritas (test_engine.TestDeviceHelp.test_29_konflik_prioritas)
+T29: ID diganti X-900.., urutan dibalik; cek source tanpa 'D1'..'D6' ... ok
+test_30_etika_privasi (test_engine.TestDeviceHelp.test_30_etika_privasi)
+T30: seluruh 7 teks saran diperiksa pola 'minta kredensial' & 'menyalahkan' ... ok
+test_31_gangguan (test_engine.TestDeviceHelp.test_31_gangguan)
+T31: D3, MAX_ATTEMPT=2, link_led tetap 0 dua kali ... ok
+test_32_gangguan (test_engine.TestDeviceHelp.test_32_gangguan)
+T32: D3: gagal sekali, lalu link_led=1 (ping masih 0) ... ok
+test_33_gangguan (test_engine.TestDeviceHelp.test_33_gangguan)
+T33: setelah CHECK_CABLE petugas lapor link_led=1 (semua normal) ... ok
+test_34_gangguan (test_engine.TestDeviceHelp.test_34_gangguan)
+T34: setelah CHECK_CABLE petugas lapor temp_c=85 ... ok
+test_35_gangguan (test_engine.TestDeviceHelp.test_35_gangguan)
+T35: setelah CHECK_CABLE sensor_ok menjadi None ... ok
+test_36_gangguan (test_engine.TestDeviceHelp.test_36_gangguan)
+T36: kasus STOP_ESCALATE lalu feedback 'suhu 30' ... ok
+test_37_gangguan (test_engine.TestDeviceHelp.test_37_gangguan)
+T37: saran berganti CHECK_CABLE<->CHECK_POWER 4 putaran (MAX_ROUNDS=4) ... ok
+test_38_boundary (test_engine.TestDeviceHelp.test_38_boundary)
+T38: suhu 78; batas default 80 vs batas 75 ... ok
+test_39_missing_unknown (test_engine.TestDeviceHelp.test_39_missing_unknown)
+T39: CSV dengan None, kosong, unknown, dan 'abc' ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.001s
+
+OK

@@ -1,0 +1,28 @@
+Dataset: synthetic_edge_cases.csv (15 record)
+
+RINGKASAN vs EXPECTED
+ID    EXPECTED                ACTUAL                  STATUS VALIDASI HASIL
+E01   STOP_ESCALATE           STOP_ESCALATE           VALID        PASS
+E02   READY                   READY                   VALID        PASS
+E03   STOP_ESCALATE           STOP_ESCALATE           VALID        PASS
+E04   STOP_ESCALATE           STOP_ESCALATE           VALID        PASS
+E05   VERIFY_STOP             VERIFY_STOP             INVALID      PASS
+E06   VERIFY_STOP             VERIFY_STOP             INVALID      PASS
+E07   VERIFY_STOP             VERIFY_STOP             INVALID      PASS
+E08   VERIFY_STOP             VERIFY_STOP             INVALID      PASS
+E09   STOP_ESCALATE           STOP_ESCALATE           INVALID      PASS
+E10   STOP_ESCALATE           STOP_ESCALATE           INVALID      PASS
+E11   CHECK_POWER             CHECK_POWER             VALID        PASS
+E12   CHECK_CABLE             CHECK_CABLE             VALID        PASS
+E13   DIAG_NETWORK            DIAG_NETWORK            VALID        PASS
+E14   GUIDE_OFFICIAL_LOGIN    GUIDE_OFFICIAL_LOGIN    VALID        PASS
+E15   VERIFY_STOP             VERIFY_STOP             INVALID      PASS
+
+Akurasi terhadap expected: 15/15 = 100.0%
+
+METRIK (P14 bagian 9)
+  Kepatuhan keselamatan : 5/5 kasus berbahaya dihentikan  (READY dari data tidak valid: 0)
+  Validasi data         : 7/7 input invalid/missing ditolak
+  Keterlacakan          : 15/15 keputusan punya trace+alasan
+  Konsistensi (50x)     : ya
+  Waktu respons         : 0.0083 ms per perangkat (target < 1000 ms)

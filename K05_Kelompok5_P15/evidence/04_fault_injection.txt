@@ -1,0 +1,110 @@
+====================================================================================================
+SKENARIO FI-1 (kartu kasus): D3 sesudah CHECK_CABLE, link_led tetap 0   parameter: default (MAX_ATTEMPT=1)
+  state=RECOMMENDED    saran terakhir=CHECK_CABLE   attempt_count=0 rounds=0   <- SEBELUM (hasil diagnosis awal)
+  fakta awal: {'sensor_ok': 1, 'temp_c': 39, 'power_led': 1, 'link_led': 0, 'ping_ok': 0, 'auth_ok': 0}
+
+  EVENT   : petugas sudah mengecek kabel/port, link_led masih 0
+  FEEDBACK: pembacaan baru dari petugas = {'link_led': 0}
+  KEPUTUSAN ulang: CHECK_CABLE (aturan R3) - daya hidup tetapi link_led=0
+  state=ESCALATE_TECH  saran terakhir=CHECK_CABLE   attempt_count=1 rounds=1   <- SESUDAH
+
+  AUDIT LOG:
+    0. data diterima, state=UNVERIFIED
+    1. UNVERIFIED -> VALIDATED | validasi lolos
+    2. VALIDATED -> RECOMMENDED | R3: daya hidup tetapi link_led=0
+    3. RECOMMENDED -> FOLLOW_UP | feedback gagal: daya hidup tetapi link_led=0; attempt_count=1/1
+    4. FOLLOW_UP -> ESCALATE_TECH | batas percobaan tercapai; teruskan ke teknisi (tidak dinyatakan selesai)
+  HASIL AKHIR: ESCALATE_TECH  (tidak pernah dinyatakan READY)
+
+====================================================================================================
+SKENARIO FI-2: batas percobaan diubah jadi 2   parameter: {'max_attempt': 2}
+  state=RECOMMENDED    saran terakhir=CHECK_CABLE   attempt_count=0 rounds=0   <- SEBELUM (hasil diagnosis awal)
+  fakta awal: {'sensor_ok': 1, 'temp_c': 39, 'power_led': 1, 'link_led': 0, 'ping_ok': 0, 'auth_ok': 0}
+
+  EVENT   : cek kabel pertama gagal
+  FEEDBACK: pembacaan baru dari petugas = {'link_led': 0}
+  KEPUTUSAN ulang: CHECK_CABLE (aturan R3) - daya hidup tetapi link_led=0
+  state=FOLLOW_UP      saran terakhir=CHECK_CABLE   attempt_count=1 rounds=1   <- SESUDAH
+
+  EVENT   : cek kabel kedua juga gagal
+  FEEDBACK: pembacaan baru dari petugas = {'link_led': 0}
+  KEPUTUSAN ulang: CHECK_CABLE (aturan R3) - daya hidup tetapi link_led=0
+  state=ESCALATE_TECH  saran terakhir=CHECK_CABLE   attempt_count=2 rounds=2   <- SESUDAH
+
+  AUDIT LOG:
+    0. data diterima, state=UNVERIFIED
+    1. UNVERIFIED -> VALIDATED | validasi lolos
+    2. VALIDATED -> RECOMMENDED | R3: daya hidup tetapi link_led=0
+    3. RECOMMENDED -> FOLLOW_UP | feedback gagal: daya hidup tetapi link_led=0; attempt_count=1/2
+    4. FOLLOW_UP -> FOLLOW_UP | feedback gagal: daya hidup tetapi link_led=0; attempt_count=2/2
+    5. FOLLOW_UP -> ESCALATE_TECH | batas percobaan tercapai; teruskan ke teknisi (tidak dinyatakan selesai)
+  HASIL AKHIR: ESCALATE_TECH  (tidak pernah dinyatakan READY)
+
+====================================================================================================
+SKENARIO FI-3 (pemulihan): kabel diganti, link hidup tetapi ping masih gagal   parameter: {'max_attempt': 2}
+  state=RECOMMENDED    saran terakhir=CHECK_CABLE   attempt_count=0 rounds=0   <- SEBELUM (hasil diagnosis awal)
+  fakta awal: {'sensor_ok': 1, 'temp_c': 39, 'power_led': 1, 'link_led': 0, 'ping_ok': 0, 'auth_ok': 0}
+
+  EVENT   : kabel diganti, link_led=1
+  FEEDBACK: pembacaan baru dari petugas = {'link_led': 1}
+  KEPUTUSAN ulang: DIAG_NETWORK (aturan R4) - link hidup tetapi ping_ok=0
+  state=RECOMMENDED    saran terakhir=DIAG_NETWORK  attempt_count=0 rounds=1   <- SESUDAH
+
+  AUDIT LOG:
+    0. data diterima, state=UNVERIFIED
+    1. UNVERIFIED -> VALIDATED | validasi lolos
+    2. VALIDATED -> RECOMMENDED | R3: daya hidup tetapi link_led=0
+    3. RECOMMENDED -> RECOMMENDED | langkah berubah CHECK_CABLE -> DIAG_NETWORK: link hidup tetapi ping_ok=0
+  HASIL AKHIR: RECOMMENDED  (tidak pernah dinyatakan READY)
+
+====================================================================================================
+SKENARIO FI-4: sensor berhenti terbaca setelah saran diberikan   parameter: {'max_attempt': 2}
+  state=RECOMMENDED    saran terakhir=CHECK_CABLE   attempt_count=0 rounds=0   <- SEBELUM (hasil diagnosis awal)
+  fakta awal: {'sensor_ok': 1, 'temp_c': 39, 'power_led': 1, 'link_led': 0, 'ping_ok': 0, 'auth_ok': 0}
+
+  EVENT   : sensor_ok menjadi None
+  FEEDBACK: pembacaan baru dari petugas = {'sensor_ok': None}
+  KEPUTUSAN ulang: VERIFY_STOP (aturan R1a-kritis) - data kritis tidak valid: sensor_ok: nilai kosong/None
+  state=STOPPED        saran terakhir=VERIFY_STOP   attempt_count=0 rounds=1   <- SESUDAH
+
+  AUDIT LOG:
+    0. data diterima, state=UNVERIFIED
+    1. UNVERIFIED -> VALIDATED | validasi lolos
+    2. VALIDATED -> RECOMMENDED | R3: daya hidup tetapi link_led=0
+    3. RECOMMENDED -> STOPPED | feedback memicu R1a-kritis: data kritis tidak valid: sensor_ok: nilai kosong/None
+  HASIL AKHIR: STOPPED  (tidak pernah dinyatakan READY)
+
+====================================================================================================
+SKENARIO FI-5: suhu naik setelah saran diberikan   parameter: {'max_attempt': 2}
+  state=RECOMMENDED    saran terakhir=CHECK_CABLE   attempt_count=0 rounds=0   <- SEBELUM (hasil diagnosis awal)
+  fakta awal: {'sensor_ok': 1, 'temp_c': 39, 'power_led': 1, 'link_led': 0, 'ping_ok': 0, 'auth_ok': 0}
+
+  EVENT   : temp_c naik menjadi 85
+  FEEDBACK: pembacaan baru dari petugas = {'temp_c': 85}
+  KEPUTUSAN ulang: STOP_ESCALATE (aturan R1b-temp) - temp_c=85 >= batas 80 (berbahaya)
+  state=STOPPED        saran terakhir=STOP_ESCALATE attempt_count=0 rounds=1   <- SESUDAH
+
+  AUDIT LOG:
+    0. data diterima, state=UNVERIFIED
+    1. UNVERIFIED -> VALIDATED | validasi lolos
+    2. VALIDATED -> RECOMMENDED | R3: daya hidup tetapi link_led=0
+    3. RECOMMENDED -> STOPPED | feedback memicu R1b-temp: temp_c=85 >= batas 80 (berbahaya)
+  HASIL AKHIR: STOPPED  (tidak pernah dinyatakan READY)
+
+====================================================================================================
+SKENARIO FI-6: setelah berhenti karena bahaya, petugas melapor suhu normal   parameter: default (MAX_ATTEMPT=1)
+  state=STOPPED        saran terakhir=STOP_ESCALATE attempt_count=0 rounds=0   <- SEBELUM (hasil diagnosis awal)
+  fakta awal: {'sensor_ok': 1, 'temp_c': 85, 'power_led': 1, 'link_led': 0, 'ping_ok': 0, 'auth_ok': 0}
+
+  EVENT   : temp_c dilaporkan 30
+  FEEDBACK: pembacaan baru dari petugas = {'temp_c': 30}
+  KEPUTUSAN ulang: tidak dievaluasi (kasus sudah berhenti; butuh tindakan manusia)
+  state=STOPPED        saran terakhir=STOP_ESCALATE attempt_count=0 rounds=0   <- SESUDAH
+
+  AUDIT LOG:
+    0. data diterima, state=UNVERIFIED
+    1. UNVERIFIED -> VALIDATED | validasi lolos
+    2. VALIDATED -> STOPPED | R1b-temp: temp_c=85 >= batas 80 (berbahaya)
+    3. feedback diabaikan: kasus sudah STOPPED; perlu tindakan manusia atau kasus baru
+  HASIL AKHIR: STOPPED  (tidak pernah dinyatakan READY)
+

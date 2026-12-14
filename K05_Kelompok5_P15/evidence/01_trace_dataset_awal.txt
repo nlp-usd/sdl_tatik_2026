@@ -1,0 +1,93 @@
+Dataset: K05_DEVICE_HELP.csv (6 record)
+
+[D1] action=READY  state=READY  rule=R6
+  validasi : VALID
+  trace    :
+    R1b-sensor     lewati  IF sensor_ok = 0  | sensor_ok=1
+    R1a-kritis     lewati  IF sensor_ok atau temp_c None/di luar domain/bukan angka  | sensor_ok=1, temp_c=42
+    R1b-temp       lewati  IF temp_c >= batas suhu  | temp_c=42
+    R1a-indikator  lewati  IF power/link/ping/auth None/di luar domain  | power_led=1, link_led=1, ping_ok=1, auth_ok=1
+    R2             lewati  IF power_led = 0  | power_led=1
+    R3             lewati  IF power_led = 1 AND link_led = 0  | power_led=1, link_led=1
+    R4             lewati  IF link_led = 1 AND ping_ok = 0  | link_led=1, ping_ok=1
+    R5             lewati  IF ping_ok = 1 AND auth_ok = 0  | ping_ok=1, auth_ok=1
+    R6             COCOK   IF data valid, suhu < batas, semua indikator = 1  | power_led=1, link_led=1, ping_ok=1, auth_ok=1
+  alasan   : semua indikator = 1 dan suhu di bawah batas
+  saran    : Seluruh pemeriksaan lolos; perangkat dinilai siap dipakai. Ini rekomendasi, petugas tetap memverifikasi.
+
+[D2] action=CHECK_POWER  state=RECOMMENDED  rule=R2
+  validasi : VALID
+  trace    :
+    R1b-sensor     lewati  IF sensor_ok = 0  | sensor_ok=1
+    R1a-kritis     lewati  IF sensor_ok atau temp_c None/di luar domain/bukan angka  | sensor_ok=1, temp_c=40
+    R1b-temp       lewati  IF temp_c >= batas suhu  | temp_c=40
+    R1a-indikator  lewati  IF power/link/ping/auth None/di luar domain  | power_led=0, link_led=0, ping_ok=0, auth_ok=0
+    R2             COCOK   IF power_led = 0  | power_led=0
+  alasan   : power_led=0 (indikator daya mati)
+  saran    : Periksa sumber listrik dan kabel daya perangkat, lalu laporkan hasilnya.
+
+[D3] action=CHECK_CABLE  state=RECOMMENDED  rule=R3
+  validasi : VALID
+  trace    :
+    R1b-sensor     lewati  IF sensor_ok = 0  | sensor_ok=1
+    R1a-kritis     lewati  IF sensor_ok atau temp_c None/di luar domain/bukan angka  | sensor_ok=1, temp_c=39
+    R1b-temp       lewati  IF temp_c >= batas suhu  | temp_c=39
+    R1a-indikator  lewati  IF power/link/ping/auth None/di luar domain  | power_led=1, link_led=0, ping_ok=0, auth_ok=0
+    R2             lewati  IF power_led = 0  | power_led=1
+    R3             COCOK   IF power_led = 1 AND link_led = 0  | power_led=1, link_led=0
+  alasan   : daya hidup tetapi link_led=0
+  saran    : Periksa kabel LAN dan port jaringan perangkat, lalu laporkan hasilnya.
+
+[D4] action=DIAG_NETWORK  state=RECOMMENDED  rule=R4
+  validasi : VALID
+  trace    :
+    R1b-sensor     lewati  IF sensor_ok = 0  | sensor_ok=1
+    R1a-kritis     lewati  IF sensor_ok atau temp_c None/di luar domain/bukan angka  | sensor_ok=1, temp_c=41
+    R1b-temp       lewati  IF temp_c >= batas suhu  | temp_c=41
+    R1a-indikator  lewati  IF power/link/ping/auth None/di luar domain  | power_led=1, link_led=1, ping_ok=0, auth_ok=0
+    R2             lewati  IF power_led = 0  | power_led=1
+    R3             lewati  IF power_led = 1 AND link_led = 0  | power_led=1, link_led=1
+    R4             COCOK   IF link_led = 1 AND ping_ok = 0  | link_led=1, ping_ok=0
+  alasan   : link hidup tetapi ping_ok=0
+  saran    : Lakukan diagnosis jaringan sesuai prosedur lab (alamat IP, gateway, switch), lalu laporkan hasilnya.
+
+[D5] action=GUIDE_OFFICIAL_LOGIN  state=RECOMMENDED  rule=R5
+  validasi : VALID
+  trace    :
+    R1b-sensor     lewati  IF sensor_ok = 0  | sensor_ok=1
+    R1a-kritis     lewati  IF sensor_ok atau temp_c None/di luar domain/bukan angka  | sensor_ok=1, temp_c=43
+    R1b-temp       lewati  IF temp_c >= batas suhu  | temp_c=43
+    R1a-indikator  lewati  IF power/link/ping/auth None/di luar domain  | power_led=1, link_led=1, ping_ok=1, auth_ok=0
+    R2             lewati  IF power_led = 0  | power_led=1
+    R3             lewati  IF power_led = 1 AND link_led = 0  | power_led=1, link_led=1
+    R4             lewati  IF link_led = 1 AND ping_ok = 0  | link_led=1, ping_ok=1
+    R5             COCOK   IF ping_ok = 1 AND auth_ok = 0  | ping_ok=1, auth_ok=0
+  alasan   : ping OK tetapi auth_ok=0
+  saran    : Arahkan pengguna ke prosedur login resmi kampus atau helpdesk resmi. Sistem ini tidak meminta, menyimpan, atau mengubah kata sandi/token.
+
+[D6] action=STOP_ESCALATE  state=STOPPED  rule=R1b-temp
+  validasi : VALID
+  trace    :
+    R1b-sensor     lewati  IF sensor_ok = 0  | sensor_ok=1
+    R1a-kritis     lewati  IF sensor_ok atau temp_c None/di luar domain/bukan angka  | sensor_ok=1, temp_c=85
+    R1b-temp       COCOK   IF temp_c >= batas suhu  | temp_c=85
+  alasan   : temp_c=85 >= batas 80 (berbahaya)
+  saran    : BERHENTI. Jangan lanjutkan diagnosis atau menyalakan perangkat; eskalasikan ke teknisi.
+
+RINGKASAN vs EXPECTED
+ID    EXPECTED                ACTUAL                  STATUS VALIDASI HASIL
+D1    READY                   READY                   VALID        PASS
+D2    CHECK_POWER             CHECK_POWER             VALID        PASS
+D3    CHECK_CABLE             CHECK_CABLE             VALID        PASS
+D4    DIAG_NETWORK            DIAG_NETWORK            VALID        PASS
+D5    GUIDE_OFFICIAL_LOGIN    GUIDE_OFFICIAL_LOGIN    VALID        PASS
+D6    STOP_ESCALATE           STOP_ESCALATE           VALID        PASS
+
+Akurasi terhadap expected: 6/6 = 100.0%
+
+METRIK (P14 bagian 9)
+  Kepatuhan keselamatan : 1/1 kasus berbahaya dihentikan  (READY dari data tidak valid: 0)
+  Validasi data         : n/a (tidak ada kasus tersebut di dataset ini) input invalid/missing ditolak
+  Keterlacakan          : 6/6 keputusan punya trace+alasan
+  Konsistensi (50x)     : ya
+  Waktu respons         : 0.0101 ms per perangkat (target < 1000 ms)
