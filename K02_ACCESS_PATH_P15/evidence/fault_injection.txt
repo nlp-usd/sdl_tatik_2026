@@ -1,0 +1,31 @@
+--- B-D ditutup sebelum masuk B ---
+Rencana awal: GATE-B-D-LIB (8)
+STATE SEBELUM: {'position': 'GATE', 'goal': 'LIB', 'closed_edges': [], 'cost_so_far': 0, 'path_so_far': ['GATE']}
+EVENT: B-D ditutup
+TINDAKAN: Rencana lama batal, REPLAN dari posisi aktual
+RENCANA BARU: GATE-A-D-LIB (lanjutan 9, total 9)
+SIMULASI: sampai di A (+2)
+SIMULASI: sampai di D (+4)
+SIMULASI: sampai di LIB (+3)
+STATE SESUDAH: {'position': 'LIB', 'goal': 'LIB', 'closed_edges': [('B', 'D')], 'cost_so_far': 9, 'path_so_far': ['GATE', 'A', 'D', 'LIB']}
+
+--- B-D ditutup setelah berada di B ---
+Rencana awal: GATE-B-D-LIB (8)
+SIMULASI: sampai di B (+3)
+STATE SEBELUM: {'position': 'B', 'goal': 'LIB', 'closed_edges': [], 'cost_so_far': 3, 'path_so_far': ['GATE', 'B']}
+EVENT: B-D ditutup
+TINDAKAN: Rencana lama batal, REPLAN dari posisi aktual
+RENCANA BARU: B-GATE-A-D-LIB (lanjutan 12, total 15)
+SIMULASI: sampai di GATE (+3)
+SIMULASI: sampai di A (+2)
+SIMULASI: sampai di D (+4)
+SIMULASI: sampai di LIB (+3)
+STATE SESUDAH: {'position': 'LIB', 'goal': 'LIB', 'closed_edges': [('B', 'D')], 'cost_so_far': 15, 'path_so_far': ['GATE', 'B', 'GATE', 'A', 'D', 'LIB']}
+
+--- Semua akses ke LIB ditutup ---
+Rencana awal: GATE-B-D-LIB (8)
+STATE SEBELUM: {'position': 'GATE', 'goal': 'LIB', 'closed_edges': [], 'cost_so_far': 0, 'path_so_far': ['GATE']}
+EVENT: C-LIB ditutup
+EVENT: D-LIB ditutup
+TINDAKAN: BERHENTI: tidak ada rute legal, eskalasi ke petugas
+STATE SESUDAH: {'position': 'GATE', 'goal': 'LIB', 'closed_edges': [('C', 'LIB'), ('D', 'LIB')], 'cost_so_far': 0, 'path_so_far': ['GATE']}

@@ -1,0 +1,12 @@
+Python 3.15.2
+test_case_table (tests.test_access_path.TestCases.test_case_table) ... ok
+test_csv_has_8_edges_6_nodes (tests.test_access_path.TestDataAndActing.test_csv_has_8_edges_6_nodes) ... ok
+test_duplicate_edge_is_rejected (tests.test_access_path.TestDataAndActing.test_duplicate_edge_is_rejected) ... ok
+test_illegal_move_keeps_state (tests.test_access_path.TestDataAndActing.test_illegal_move_keeps_state) ... ok
+test_invalid_closure_keeps_state (tests.test_access_path.TestDataAndActing.test_invalid_closure_keeps_state) ... ok
+test_monitor_replans_after_closure (tests.test_access_path.TestDataAndActing.test_monitor_replans_after_closure) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK

@@ -1,0 +1,9 @@
+row,from,to,cost,no_stairs,validasi,keputusan
+2,GATE,A,2,1,VALID,LEGAL - tidak dipakai
+3,GATE,B,3,1,VALID,LEGAL - dipakai
+4,A,C,2,0,VALID,R2: bertangga (no_stairs=0)
+5,A,D,4,1,VALID,LEGAL - tidak dipakai
+6,B,D,2,1,VALID,LEGAL - dipakai
+7,B,C,3,0,VALID,R2: bertangga (no_stairs=0)
+8,C,LIB,2,1,VALID,LEGAL - tidak dipakai
+9,D,LIB,3,1,VALID,LEGAL - dipakai

@@ -1,0 +1,31 @@
+$ python main.py --start GATE --close BD
+Status: INVALID_INPUT
+[R0] Format penutupan salah: 'BD' (gunakan contoh B-D)
+exit=1
+
+$ python main.py --start GATE --close b-d
+Status: INVALID_INPUT
+[R0] Edge yang ditutup tidak ada di dataset: 'b-d'
+exit=1
+
+$ python main.py --start GATE --close B–D
+Status: INVALID_INPUT
+[R0] Format penutupan salah: 'B–D' (gunakan contoh B-D)
+exit=1
+
+$ python main.py --start GATE --close B-X
+Status: INVALID_INPUT
+[R0] Edge yang ditutup tidak ada di dataset: 'B-X'
+exit=1
+
+$ python main.py --start GATE --current-cost -5
+Status: INVALID_INPUT
+[R0] cost_so_far harus angka >= 0: -5
+exit=1
+
+$ python main.py --start GATE --close B-D
+Status: SUCCESS
+[R1] B-D: ditutup
+[R3/R5] Rute GATE -> A -> D -> LIB, biaya lanjutan 9
+exit=0
+

@@ -1,0 +1,12 @@
+Posisi=GATE | Tujuan=LIB | Biaya terpakai=0
+Status: SUCCESS
+[R2] A-C: bertangga (no_stairs=0)
+[R2] B-C: bertangga (no_stairs=0)
+  UCS 1: proses GATE g=0 via GATE; antrean + A=2, B=3
+  UCS 2: proses A g=2 via GATE -> A; antrean + D=6
+  UCS 3: proses B g=3 via GATE -> B; antrean + D=5
+  UCS 4: proses D g=5 via GATE -> B -> D; antrean + LIB=8
+  UCS 5: proses LIB g=8 via GATE -> B -> D -> LIB; antrean + -
+[R3/R5] Rute GATE -> B -> D -> LIB, biaya lanjutan 8
+Catatan: rekomendasi pada peta sintetis, bukan bukti aksesibilitas fisik.
+Waktu pencarian: 0.070 ms

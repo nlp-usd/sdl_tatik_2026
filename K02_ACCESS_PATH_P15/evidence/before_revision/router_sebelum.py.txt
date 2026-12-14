@@ -1,0 +1,111 @@
+import heapq
+from pathlib import Path
+
+NODES = {"GATE", "A", "B", "C", "D", "LIB"}
+
+# Graf tidak berarah. no_stairs=1 berarti jalur boleh digunakan
+# pada mode tanpa tangga. None berarti atribut belum diketahui.
+EDGES = [
+    {"from": "GATE", "to": "A", "cost": 2, "no_stairs": 1},
+    {"from": "GATE", "to": "B", "cost": 3, "no_stairs": 1},
+    {"from": "A", "to": "C", "cost": 2, "no_stairs": 0},
+    {"from": "A", "to": "D", "cost": 4, "no_stairs": 1},
+    {"from": "B", "to": "D", "cost": 2, "no_stairs": 1},
+    {"from": "B", "to": "C", "cost": 3, "no_stairs": 0},
+    {"from": "C", "to": "LIB", "cost": 2, "no_stairs": 1},
+    {"from": "D", "to": "LIB", "cost": 3, "no_stairs": 1},
+]
+
+
+class AccessPathRouter:
+    def __init__(self, edges=None):
+        self.edges = [dict(e) for e in (edges if edges is not None else EDGES)]
+
+    def search(self, start="GATE", goal="LIB", closed_edges=None):
+        """Uniform-Cost Search pada edge legal, tidak tertutup, dan diketahui."""
+        closed_edges = {tuple(sorted(edge)) for edge in (closed_edges or [])}
+
+        if start not in NODES or goal not in NODES:
+            return {"status": "INVALID_INPUT", "path": [], "cost": None,
+                    "message": "Titik awal atau tujuan tidak terdaftar dalam graf."}
+
+        graph = {node: [] for node in NODES}
+        rejected = []
+        for edge in self.edges:
+            a, b = edge["from"], edge["to"]
+            key = tuple(sorted((a, b)))
+            if key in closed_edges:
+                rejected.append(f"{a}-{b}: ditutup")
+                continue
+            if edge.get("no_stairs") is None:
+                rejected.append(f"{a}-{b}: atribut no_stairs belum diketahui")
+                continue
+            if edge.get("no_stairs") != 1:
+                rejected.append(f"{a}-{b}: tidak memenuhi mode tanpa tangga")
+                continue
+            graph[a].append((b, edge["cost"]))
+            graph[b].append((a, edge["cost"]))
+
+        # (biaya kumulatif, jalur sebagai tuple untuk tie-breaking alfabetis, node)
+        queue = [(0, (start,), start)]
+        best = {start: (0, (start,))}
+        expanded = []
+
+        while queue:
+            cost, path, node = heapq.heappop(queue)
+            if best.get(node) != (cost, path):
+                continue
+            expanded.append((node, cost))
+            if node == goal:
+                return {
+                    "status": "SUCCESS", "path": list(path), "cost": cost,
+                    "expanded": expanded, "rejected": rejected,
+                    "message": "Rute legal dengan biaya minimum ditemukan."
+                }
+
+            for neighbor, edge_cost in sorted(graph[node], key=lambda item: item[0]):
+                new_cost = cost + edge_cost
+                new_path = path + (neighbor,)
+                candidate = (new_cost, new_path)
+                if neighbor not in best or candidate < best[neighbor]:
+                    best[neighbor] = candidate
+                    heapq.heappush(queue, (new_cost, new_path, neighbor))
+
+        return {
+            "status": "NO_ROUTE", "path": [], "cost": None,
+            "expanded": expanded, "rejected": rejected,
+            "message": "Tidak ada rute legal menuju tujuan."
+        }
+
+    def replan(self, current_position, goal="LIB", closed_edges=None,
+               previous_cost=0, previous_path=None):
+        """Pencarian ulang dimulai dari posisi aktual; biaya sebelumnya tetap dihitung."""
+        result = self.search(current_position, goal, closed_edges)
+        result["previous_cost"] = previous_cost
+        result["total_cost"] = (
+            previous_cost + result["cost"] if result["status"] == "SUCCESS" else None
+        )
+        result["previous_path"] = previous_path or []
+        return result
+
+
+def format_result(title, result):
+    print("\n" + "=" * 58)
+    print(title)
+    print("STATUS :", result["status"])
+    if result["status"] == "SUCCESS":
+        print("RUTE   :", " - ".join(result["path"]))
+        print("BIAYA  :", result["cost"])
+        if result.get("previous_cost", 0):
+            print("BIAYA SEBELUMNYA :", result["previous_cost"])
+            print("TOTAL BIAYA      :", result["total_cost"])
+    else:
+        print("INFO   :", result["message"])
+    if result.get("rejected"):
+        print("EDGE YANG DISARING:")
+        for item in result["rejected"]:
+            print(" -", item)
+    if result.get("expanded") is not None:
+        print("URUTAN SIMPUL DIPROSES:")
+        print(" -", " -> ".join(f"{n}({c})" for n, c in result["expanded"]))
+    print("=" * 58)

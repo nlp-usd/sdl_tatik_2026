@@ -1,0 +1,27 @@
+$ python main.py --start GATE --close BD
+STATUS : SUCCESS
+RUTE   : GATE - B - D - LIB
+BIAYA  : 8
+
+$ python main.py --start GATE --close b-d
+STATUS : SUCCESS
+RUTE   : GATE - B - D - LIB
+BIAYA  : 8
+
+$ python main.py --start GATE --close B–D
+STATUS : SUCCESS
+RUTE   : GATE - B - D - LIB
+BIAYA  : 8
+
+$ python main.py --start GATE --close B-X
+STATUS : SUCCESS
+RUTE   : GATE - B - D - LIB
+BIAYA  : 8
+
+$ python main.py --start GATE --current-cost -5
+STATUS : SUCCESS
+RUTE   : GATE - B - D - LIB
+BIAYA  : 8
+BIAYA SEBELUMNYA : -5
+TOTAL BIAYA      : 3
+

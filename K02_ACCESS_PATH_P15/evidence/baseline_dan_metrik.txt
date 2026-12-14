@@ -1,0 +1,6 @@
+Seluruh rute legal (brute force):
+  GATE-B-D-LIB = 8
+  GATE-A-D-LIB = 9
+Baseline (abaikan tangga): GATE-A-C-LIB = 6 -> TIDAK LEGAL
+ACCESS-PATH: GATE-B-D-LIB = 8 -> legal
+Sama dengan minimum brute force: YA. Selisih terhadap baseline: +2

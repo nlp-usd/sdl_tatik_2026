@@ -1,0 +1,9 @@
+﻿from,to,cost,no_stairs
+GATE,A,2,1
+GATE,B,3,1
+A,C,2,0
+A,D,4,1
+B,D,2,1
+B,C,3,0
+C,LIB,2,1
+D,LIB,3,1
