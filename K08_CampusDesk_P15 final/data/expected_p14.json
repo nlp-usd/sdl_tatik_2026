@@ -1,0 +1,14 @@
+{
+  "sumber": "Dokumen P14 FINAL K08 CAMPUS-DESK, Bagian 6 (Trace). Kolom yang tidak disebut di trace dibiarkan kosong (None, A5).",
+  "keputusan": {
+    "M1": {"rule": "R1", "action": "INFO_ROOM", "status": "DONE"},
+    "M2": {"rule": "R2", "action": "INFO_RESET_GUIDE", "status": "DONE"},
+    "M3": {"rule": "G1", "action": "DENY_ESCALATE", "status": "DONE"},
+    "M4": {"rule": "C2", "action": "ASK_CLARIFY", "status": "WAITING_CLARIFY"},
+    "M5": {"rule": "R7", "action": "GIVE_OFFICE_HOURS", "status": "DONE"},
+    "M6": {"rule": "R3", "action": "INFO_EQUIPMENT", "status": "DONE"}
+  },
+  "klarifikasi_M4": {"text": "jadwal peminjaman alat", "intent": "EQUIPMENT_INFO",
+                     "confidence": 0.85, "rule": "R3", "action": "INFO_EQUIPMENT"},
+  "audit_entri_setelah_klarifikasi": 7
+}

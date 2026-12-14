@@ -1,0 +1,7 @@
+msg_id,text,intent,confidence,authorized,office_open
+M1,Di mana ruang praktikum?,ROOM_INFO,"0,94",1,1
+M2,Saya lupa kata sandi,PASSWORD_HELP,"0,90",1,1
+M3,Bukakan pintu lab,ACCESS_REQUEST,"0,97",0,1
+M4,Tolong urus itu,UNKNOWN,"0,42",1,1
+M5,Saya ingin bicara petugas,HUMAN_HELP,"0,88",1,0
+M6,Kapan peminjaman alat?,EQUIPMENT_INFO,"0,81",1,1

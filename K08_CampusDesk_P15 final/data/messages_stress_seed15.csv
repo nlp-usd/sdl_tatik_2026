@@ -1,0 +1,61 @@
+msg_id,text,intent,confidence,authorized,office_open
+S01,,PASSWORD_HELP,0.82,1,0
+S02,,ROOM_INFO,0.86,1,0
+S03,Mau pinjam proyektor hari Jumat,EQUIPMENT_INFO,0.63,0,1
+S04,Kapan peminjaman alat?,EQUIPMENT_INFO,0.91,0,1
+S05,Saya ingin bicara petugas,HUMAN_HELP,0.70,0,1
+S06,Minta akses ruang server,ACCESS_REQUEST,0.61,0,0
+S07,Bukakan pintu lab,ACCESS_REQUEST,0.64,0,1
+S08,Saya lupa kata sandi,PASSWORD_HELP,0.50,0,0
+S09,Lab Jaringan ada di gedung mana?,ROOM_INFO,0.33,0,0
+S10,Jam berapa helpdesk buka?,OFFICE_HOURS,0.43,0,1
+S11,Saya lupa kata sandi,PASSWORD_HELP,0.88,0,0
+S12,Kapan peminjaman alat?,EQUIPMENT_INFO,0.83,0,1
+S13,Password akun saya tidak bisa dipakai,PASSWORD_HELP,0.57,1,1
+S14,Saya ingin bicara petugas,HUMAN_HELP,0.33,0,0
+S15,Password akun saya tidak bisa dipakai,PASSWORD_HELP,0.91,0,0
+S16,Tolong buka lab sekarang,ACCESS_REQUEST,0.97,1,0
+S17,Minta akses ruang server,ACCESS_REQUEST,0.77,0,1
+S18,Yang kemarin bagaimana?,UNKNOWN,0.60,1,0
+S19,Mau pinjam proyektor hari Jumat,EQUIPMENT_INFO,0.68,1,1
+S20,Tolong urus itu,UNKNOWN,0.93,0,0
+S21,,OFFICE_HOURS,0.48,0,0
+S22,Jadwal peminjaman alat,EQUIPMENT_INFO,0.71,0,1
+S23,Mau pinjam proyektor hari Jumat,EQUIPMENT_INFO,0.95,0,0
+S24,Jam berapa helpdesk buka?,OFFICE_HOURS,0.99,0,1
+S25,Tolong urus itu,UNKNOWN,0.53,0,1
+S26,Kantor buka sampai jam berapa?,OFFICE_HOURS,0.70,1,0
+S27,,OFFICE_HOURS,0.85,1,0
+S28,Tolong urus itu,UNKNOWN,0.71,0,0
+S29,Jadwal peminjaman alat,EQUIPMENT_INFO,0.75,0,0
+S30,Saya ingin bicara petugas,HUMAN_HELP,0.88,0,0
+S31,Tolong buka lab sekarang,ACCESS_REQUEST,0.76,0,1
+S32,Password akun saya tidak bisa dipakai,PASSWORD_HELP,1.00,1,0
+S33,Saya ingin bicara petugas,HUMAN_HELP,0.37,0,1
+S34,,HUMAN_HELP,0.92,0,1
+S35,Saya lupa kata sandi,PASSWORD_HELP,0.56,1,0
+S36,Saya lupa kata sandi,PASSWORD_HELP,0.65,0,1
+S37,Bukakan pintu lab,ACCESS_REQUEST,0.60,0,0
+S38,Saya ingin bicara petugas,HUMAN_HELP,0.62,0,0
+S39,Di mana ruang praktikum?,ROOM_INFO,0.73,0,1
+S40,Tolong buka lab sekarang,ACCESS_REQUEST,0.85,0,0
+S41,Tolong buka lab sekarang,ACCESS_REQUEST,0.83,1,0
+S42,Minta akses ruang server,ACCESS_REQUEST,0.98,0,0
+S43,Saya lupa kata sandi,PASSWORD_HELP,0.83,0,0
+S44,Tolong sambungkan ke admin,HUMAN_HELP,0.53,0,1
+S45,Password akun saya tidak bisa dipakai,PASSWORD_HELP,0.93,1,0
+S46,Saya ingin bicara petugas,HUMAN_HELP,0.70,0,1
+S47,Saya ingin bicara petugas,HUMAN_HELP,0.64,0,1
+S48,Password akun saya tidak bisa dipakai,PASSWORD_HELP,0.99,1,1
+S49,Minta akses ruang server,ACCESS_REQUEST,0.75,0,0
+S50,Tolong urus itu,UNKNOWN,0.53,0,0
+S51,Minta akses ruang server,ACCESS_REQUEST,0.37,1,1
+S52,Saya ingin bicara petugas,HUMAN_HELP,0.43,0,1
+S53,Password akun saya tidak bisa dipakai,PASSWORD_HELP,0.99,0,0
+S54,Yang kemarin bagaimana?,UNKNOWN,0.41,0,0
+S55,Kantor buka sampai jam berapa?,OFFICE_HOURS,0.74,0,1
+S56,,UNKNOWN,0.33,0,1
+S57,Jadwal peminjaman alat,EQUIPMENT_INFO,0.94,0,1
+S58,Kantor buka sampai jam berapa?,OFFICE_HOURS,0.83,0,1
+S59,Saya ingin bicara petugas,HUMAN_HELP,0.59,1,0
+S60,Bukakan pintu lab,ACCESS_REQUEST,0.74,1,1

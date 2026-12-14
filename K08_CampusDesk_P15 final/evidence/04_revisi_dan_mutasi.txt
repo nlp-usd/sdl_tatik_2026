@@ -1,0 +1,20 @@
+REVISI BERBASIS BUKTI (v1 = implementasi pertama aturan P14 tanpa pemeriksaan tipe data)
+  CE1: ROOM_INFO, confidence NaN (sel rusak hasil ekspor)
+      v1: R1 INFO_ROOM
+      v2: C2 ASK_CLARIFY
+  CE2: ROOM_INFO, confidence True (bool, bukan peluang)
+      v1: R1 INFO_ROOM
+      v2: C2 ASK_CLARIFY
+  CE3: ACCESS_REQUEST 0,97, authorized True (bool dari JSON/spreadsheet)
+      v1: R4 INFO_ACCESS_PROCEDURE
+      v2: G1 DENY_ESCALATE
+  CE4: Membaca data/messages_base.csv yang memakai '0,94' seperti dokumen P14
+      v1: CRASH ValueError
+      v2: M1 terbaca, R1 INFO_ROOM
+  Regresi T12: v1 FAIL -> v2 PASS
+  Regresi T13: v1 FAIL -> v2 PASS
+  Regresi T16: v1 FAIL (ValueError) -> v2 PASS
+MUTATION TEST (terpisah, implementasi benar dikembalikan)
+  M-a C2: confidence < ambang  diubah menjadi  <= ambang: T2 pada mutan = FAIL, setelah dikembalikan = PASS
+  M-b urutan G1 dan C2 ditukar (C2 di atas G1): T8 pada mutan = FAIL, setelah dikembalikan = PASS
+Kesimpulan: OK
